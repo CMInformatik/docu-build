@@ -40,7 +40,6 @@ runs:
 
     - name: Setup remote
       shell: bash
-      if: ${{ inputs.external_repository != '' }}
       run: |
         # v4 left auth at http.https://github.com/.extraheader;
         # v6 left it behind includeIf.gitdir entries pointing at a credentials config.
@@ -49,21 +48,13 @@ runs:
         for key in $(git config --local --name-only --get-regexp '^includeIf\.gitdir:' 2>/dev/null); do
           git config --local --unset-all "$key" 2>/dev/null || true
         done
-        git remote add docuRemote https://cmiapps:${{ inputs.github-token }}@github.com/${{ inputs.external_repository }}.git
+        git remote add docuRemote https://cmiapps:${{ inputs.github-token }}@github.com/${{ inputs.external_repository || github.repository }}.git
         git fetch docuRemote
 
     - name: Deploy versionized documentation
       shell: bash
-      if: ${{ inputs.external_repository != '' }}
       run: |
         mike deploy --update-aliases --push ${{ inputs.version }} ${{ inputs.alias }} --remote docuRemote
-      working-directory: ${{ inputs.working-directory }}
-
-    - name: Deploy versionized documentation
-      shell: bash
-      if: ${{ inputs.external_repository == '' }}
-      run: |
-        mike deploy --update-aliases --push ${{ inputs.version }} ${{ inputs.alias }}
       working-directory: ${{ inputs.working-directory }}
 
     - name: Deploy version discovery page
