@@ -64,6 +64,7 @@ runs:
         personal_token: ${{ inputs.github-token }}
         publish_dir: ${{ inputs.versionDiscoveryPageLocation }}
         keep_files: true
+        exclude_assets: ''
         external_repository: ${{ inputs.external_repository }}
 
     - name: Deploy version discovery page
@@ -73,3 +74,4 @@ runs:
         github_token: ${{ inputs.github-token }}
         publish_dir: ${{ inputs.versionDiscoveryPageLocation }}
         keep_files: true
+        exclude_assets: ''
